@@ -14,18 +14,17 @@ PortalMind یک دستیار متن‌باز برای نصب داخل سامان
 
 ![PortalMind's floating assistant open at the bottom left of the Persian Abr store dashboard](docs/screenshots/floating-widget-fa.png)
 
-<details>
-<summary>Inline widget and Blazor previews</summary>
-
 ### Inline web widget
 
 ![Fieldwork's branded PortalMind widget answering an order question next to the dashboard](docs/screenshots/inline-widget-en.png)
 
-### Native Blazor component
+### Inline Blazor component
 
 ![PortalMind's Blazor panel answering a question about the latest order from the Fieldwork orders page](docs/screenshots/blazor-orders-en.png)
 
-</details>
+### Docked Blazor panel
+
+![PortalMind's full-height Blazor side panel answering an order question in Fieldwork](docs/screenshots/blazor-docked-en.png)
 
 ## Install as a web widget
 
