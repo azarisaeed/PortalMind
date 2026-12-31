@@ -58,7 +58,7 @@ For an always-visible panel inside the page, add the `inline` attribute. Serve t
 
 <div lang="fa" dir="rtl">
 
-برای حالت شناور، تگ را بدون ویژگی <code>inline</code> در چیدمان سامانه بگذارید. در نسخهٔ فارسی دکمه پایینِ سمت چپ و در نسخهٔ انگلیسی پایینِ سمت راست ظاهر می‌شود. <a href="#demo-screenshots">تصاویر دمو</a> · <a href="#run-the-sample-host">اجرای دمو روی سیستم خودتان</a>
+برای حالت شناور، تگ را بدون ویژگی <code>inline</code> در چیدمان سامانه بگذارید. در نسخهٔ فارسی دکمه پایینِ سمت چپ و در نسخهٔ انگلیسی پایینِ سمت راست ظاهر می‌شود. <a href="#demo-screenshots">تصاویر دمو</a>
 
 </div>
 
@@ -115,19 +115,7 @@ The browser holds the current conversation in memory. Changing `page-key` or `en
 
 `MapPortalMind()` registers `GET /portalmind/session?pageKey=...` and `POST /portalmind/chat`. The session returns `brand`, a protected `scope`, and the antiforgery `headerName` and `requestToken`. For chat, send the scope, optional page key, and alternating user/assistant messages ending in a user turn as JSON. Use the session's antiforgery header and cookies. A successful reply contains an `answer` string. A scope mismatch returns `409` and requires a new session. ASP.NET Core antiforgery header validation must be enabled, which is the default.
 
-## Run the sample host
-
-```sh
-dotnet run --project samples/PortalMind.Demo
-```
-
-The sample runs on your machine. After it starts, open `http://localhost:5252` in your browser and use one of these paths or select a display mode on the demo page.
-
-| Display mode | Persian | English |
-| --- | --- | --- |
-| Floating web widget | `/b/abr/floating` | `/b/fieldwork/floating` |
-| Inline web widget | `/b/abr` | `/b/fieldwork` |
-| Inline Blazor component | `/b/abr/native` | `/b/fieldwork/native` |
+## Sample integration
 
 The [sample context provider](samples/PortalMind.Demo/Workspaces/DemoContextProvider.cs) shows how the host supplies different data and settings for each business. The demo permits anonymous access to its synthetic data. The library endpoints used in an existing host require authorization by default.
 
