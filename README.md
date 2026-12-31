@@ -8,6 +8,25 @@ PortalMind یک دستیار متن‌باز برای نصب داخل سامان
 
 </div>
 
+## Demo screenshots
+
+### Floating widget in Persian
+
+![PortalMind's floating assistant open at the bottom left of the Persian Abr store dashboard](docs/screenshots/floating-widget-fa.png)
+
+<details>
+<summary>Inline widget and Blazor previews</summary>
+
+### Inline web widget
+
+![Fieldwork's branded PortalMind widget answering an order question next to the dashboard](docs/screenshots/inline-widget-en.png)
+
+### Native Blazor component
+
+![PortalMind's Blazor panel answering a question about the latest order from the Fieldwork orders page](docs/screenshots/blazor-orders-en.png)
+
+</details>
+
 ## Install as a web widget
 
 Use the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Add a project reference to [src/PortalMind/PortalMind.csproj](src/PortalMind/PortalMind.csproj), or build a package with `dotnet pack src/PortalMind -o ./packages` and install it from that local feed.
