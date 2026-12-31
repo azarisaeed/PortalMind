@@ -58,7 +58,7 @@ For an always-visible panel inside the page, add the `inline` attribute. Serve t
 
 <div lang="fa" dir="rtl">
 
-برای حالت شناور، تگ را بدون ویژگی <code>inline</code> در چیدمان سامانه بگذارید. در نسخهٔ فارسی دکمه پایینِ سمت چپ و در نسخهٔ انگلیسی پایینِ سمت راست ظاهر می‌شود. <a href="http://localhost:5252/b/abr/floating">دموی فارسی</a> · <a href="http://localhost:5252/b/fieldwork/floating">دموی انگلیسی</a>
+برای حالت شناور، تگ را بدون ویژگی <code>inline</code> در چیدمان سامانه بگذارید. در نسخهٔ فارسی دکمه پایینِ سمت چپ و در نسخهٔ انگلیسی پایینِ سمت راست ظاهر می‌شود. <a href="#demo-screenshots">تصاویر دمو</a> · <a href="#run-the-sample-host">اجرای دمو روی سیستم خودتان</a>
 
 </div>
 
@@ -121,13 +121,13 @@ The browser holds the current conversation in memory. Changing `page-key` or `en
 dotnet run --project samples/PortalMind.Demo
 ```
 
-Use the display switcher in either sample to compare the three demos.
+The sample runs on your machine. After it starts, open `http://localhost:5252` in your browser and use one of these paths or select a display mode on the demo page.
 
 | Display mode | Persian | English |
 | --- | --- | --- |
-| Floating web widget | [Abr](http://localhost:5252/b/abr/floating) | [Fieldwork](http://localhost:5252/b/fieldwork/floating) |
-| Inline web widget | [Abr](http://localhost:5252/b/abr) | [Fieldwork](http://localhost:5252/b/fieldwork) |
-| Inline Blazor component | [Abr](http://localhost:5252/b/abr/native) | [Fieldwork](http://localhost:5252/b/fieldwork/native) |
+| Floating web widget | `/b/abr/floating` | `/b/fieldwork/floating` |
+| Inline web widget | `/b/abr` | `/b/fieldwork` |
+| Inline Blazor component | `/b/abr/native` | `/b/fieldwork/native` |
 
 The [sample context provider](samples/PortalMind.Demo/Workspaces/DemoContextProvider.cs) shows how the host supplies different data and settings for each business. The demo permits anonymous access to its synthetic data. The library endpoints used in an existing host require authorization by default.
 
