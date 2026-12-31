@@ -1,0 +1,37 @@
+@if (!Orders.Any())
+{
+    <p class="empty-state">@Business.Copy("There are no orders yet.", "هنوز سفارشی ثبت نشده است.")</p>
+}
+else
+{
+    <div class="table-scroll" tabindex="0" role="region" aria-label="@Business.Copy("Orders table", "جدول سفارش‌ها")">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">@Business.Copy("Order", "سفارش")</th>
+                    <th scope="col">@Business.Copy("Customer", "مشتری")</th>
+                    <th scope="col">@Business.Copy("Date", "تاریخ")</th>
+                    <th scope="col">@Business.Copy("Total", "مبلغ")</th>
+                    <th scope="col">@Business.Copy("Status", "وضعیت")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Orders)
+                {
+                    <tr>
+                        <th scope="row"><bdi>@order.Id</bdi></th>
+                        <td>@order.Customer</td>
+                        <td><time datetime="@order.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)">@Business.Date(order.Date)</time></td>
+                        <td>@Business.Money(order.Amount)</td>
+                        <td><span class="order-status @order.Status.ToString().ToLowerInvariant()">@Business.Status(order.Status)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Business Business { get; set; } = default!;
+    [Parameter, EditorRequired] public IEnumerable<Order> Orders { get; set; } = [];
+}

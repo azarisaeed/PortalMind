@@ -1,0 +1,230 @@
+* {
+    box-sizing: border-box;
+}
+
+.pm-host {
+    --pm-tint: color-mix(in srgb, var(--pm-accent) 9%, white);
+    --pm-border: color-mix(in srgb, var(--pm-accent) 18%, white);
+    --pm-text-accent: color-mix(in srgb, var(--pm-accent) 55%, #15162c);
+    color: #1b2033;
+}
+
+.pm-docked {
+    position: fixed;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    z-index: 1000;
+}
+
+.pm-inline {
+    min-inline-size: 0;
+}
+
+.pm-panel {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--pm-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 8px 25px #15162c12;
+}
+
+.pm-docked .pm-panel {
+    inline-size: min(25rem, 100vw);
+    block-size: 100dvh;
+    border-radius: 0;
+    box-shadow: 0 8px 28px #15162c30;
+}
+
+.pm-header {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .9rem 1rem;
+    border-bottom: 1px solid var(--pm-border);
+    background: linear-gradient(130deg, var(--pm-tint), white);
+}
+
+.pm-header h2 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.pm-mark, .pm-launch, .pm-send {
+    background: var(--pm-accent);
+    color: var(--pm-ink);
+}
+
+.pm-mark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: .72rem;
+    overflow: hidden;
+    font-size: 1.15rem;
+}
+
+.pm-mark img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+
+button, input {
+    font: inherit;
+}
+
+button:enabled {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+}
+
+:focus-visible {
+    outline: 2px solid var(--pm-text-accent);
+    outline-offset: 2px;
+}
+
+.pm-close {
+    margin-inline-start: auto;
+    border: 0;
+    color: var(--pm-text-accent);
+    background: transparent;
+    font-size: 1.45rem;
+}
+
+.pm-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1rem;
+    padding: .7rem .9rem;
+    border: 0;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 20px #15162c30;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.pm-log {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-block-size: 10rem;
+    max-block-size: 20rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .8rem;
+}
+
+.pm-docked .pm-log {
+    flex: 1;
+    min-block-size: 0;
+    max-block-size: none;
+}
+
+.pm-message {
+    margin: 0;
+    max-inline-size: 94%;
+    padding: .55rem .72rem;
+    border-radius: .8rem;
+    font-size: .85rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.pm-message-text {
+    white-space: pre-wrap;
+}
+
+.pm-reply {
+    align-self: flex-start;
+    background: var(--pm-tint);
+}
+
+.pm-user {
+    align-self: flex-end;
+    background: var(--pm-accent);
+    color: var(--pm-ink);
+}
+
+.pm-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding-inline: .8rem;
+}
+
+.pm-chip {
+    border: 1px solid var(--pm-border);
+    border-radius: .53rem;
+    background: white;
+    color: var(--pm-text-accent);
+    padding: .33rem .56rem;
+    font-size: .75rem;
+}
+
+.pm-chip:enabled:hover {
+    background: var(--pm-tint);
+}
+
+.pm-status {
+    margin: .65rem .8rem 0;
+    color: #535b73;
+    font-size: .8rem;
+}
+
+.pm-retry {
+    align-self: flex-start;
+    margin: .5rem .8rem 0;
+}
+
+.pm-form {
+    display: flex;
+    gap: .35rem;
+    margin: .65rem .8rem .8rem;
+    padding: .3rem;
+    border: 1px solid #e0e3ed;
+    border-radius: .7rem;
+}
+
+.pm-form input {
+    min-inline-size: 0;
+    inline-size: 100%;
+    padding-inline: .42rem;
+    border: 0;
+    border-radius: .35rem;
+    background: white;
+    color: #1b2033;
+    font-size: .84rem;
+}
+
+[dir="rtl"] input:placeholder-shown {
+    text-align: right;
+}
+
+.pm-send {
+    flex: none;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border: 0;
+    border-radius: .52rem;
+    font-size: 1.15rem;
+}
+
+.pm-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

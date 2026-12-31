@@ -1,0 +1,24 @@
+@inject BusinessCatalog Businesses
+@inject NavigationManager Navigation
+
+<!DOCTYPE html>
+<html lang="@PageBusiness.Language" dir="@PageBusiness.Direction">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["PortalMind.Demo.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <script type="module" src="@Assets["_content/PortalMind/portalmind.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>
+
+@code {
+    private Business PageBusiness => Businesses.ForPath(Navigation.ToBaseRelativePath(Navigation.Uri));
+}

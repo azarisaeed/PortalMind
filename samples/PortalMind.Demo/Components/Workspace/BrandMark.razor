@@ -1,0 +1,14 @@
+<span class="brand-mark" aria-hidden="true">
+    @if (Business.LogoUrl is { } logo)
+    {
+        <img src="@logo" alt="" width="40" height="40" />
+    }
+    else
+    {
+        @Business.Initials
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public Business Business { get; set; } = default!;
+}

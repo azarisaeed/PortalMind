@@ -1,0 +1,168 @@
+@page "/"
+@page "/b/{BusinessId}"
+@page "/b/{BusinessId}/orders"
+@page "/b/{BusinessId}/floating"
+@page "/b/{BusinessId}/floating/orders"
+@page "/b/{BusinessId}/native"
+@page "/b/{BusinessId}/native/orders"
+@inject BusinessCatalog Businesses
+@inject NavigationManager Navigation
+
+@if (business is { } brand)
+{
+    <PageTitle>@(IsOrders ? brand.Copy("Orders", "سفارش‌ها") : brand.Copy("Overview", "نمای کلی")) · @brand.Name</PageTitle>
+
+    <div class="workspace" style="--brand: @brand.Accent; --on-brand: @brand.AccentInk">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand" href="@OverviewPath">
+                    <BrandMark Business="brand" />
+                    <span>@brand.Name</span>
+                </a>
+                <nav class="topnav" aria-label="@brand.Copy("Main navigation", "ناوبری اصلی")">
+                    <a href="@OverviewPath" aria-current="@(!IsOrders ? "page" : null)">
+                        @brand.Copy("Overview", "نمای کلی")
+                    </a>
+                    <a href="@OrdersPath" aria-current="@(IsOrders ? "page" : null)">
+                        @brand.Copy("Orders", "سفارش‌ها")
+                    </a>
+                </nav>
+                @if (Businesses.All.Count > 1)
+                {
+                    <details class="business-picker">
+                        <summary>@brand.Copy("Switch business", "تغییر کسب‌وکار")</summary>
+                        <ul>
+                            @foreach (var profile in Businesses.All)
+                            {
+                                <li>
+                                    <a href="@(profile.Path + ModePath)" lang="@profile.Language" dir="@profile.Direction"
+                                       aria-current="@(profile.Id == brand.Id ? "true" : null)" data-enhance-nav="false">
+                                        @profile.Name
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </details>
+                }
+            </div>
+        </header>
+
+        <main class="workspace-inner">
+            <section class="workspace-heading">
+                <div>
+                    <h1>@(IsOrders ? brand.Copy("Orders", "سفارش‌ها") : brand.Copy("Store overview", "نمای کلی فروشگاه"))</h1>
+                    <p>@(IsOrders
+                        ? brand.Copy("Review orders and their payment status.", "سفارش‌ها و وضعیت پرداخت آن‌ها را ببینید.")
+                        : brand.Copy("Track orders, paid sales, and pending payments.", "سفارش‌ها، فروش و پرداخت‌های در انتظار را دنبال کنید."))</p>
+                </div>
+                <div class="workspace-actions">
+                    <nav class="integration-switch" aria-label="@brand.Copy("Assistant demos", "حالت‌های نمایش دستیار")">
+                        <a href="@(brand.Path + PageSuffix)" aria-current="@(ModePath.Length == 0 ? "page" : null)" data-enhance-nav="false">
+                            @brand.Copy("Web widget", "ویجت وب")
+                        </a>
+                        <a href="@(brand.Path + "/floating" + PageSuffix)" aria-current="@(IsFloating ? "page" : null)" data-enhance-nav="false">
+                            @brand.Copy("Floating widget", "ویجت شناور")
+                        </a>
+                        <a href="@(brand.Path + "/native" + PageSuffix)" aria-current="@(IsNative ? "page" : null)" data-enhance-nav="false">
+                            @brand.Copy("Blazor component", "کامپوننت Blazor")
+                        </a>
+                    </nav>
+                    @if (!IsFloating)
+                    {
+                        <a class="assistant-link" href="@AssistantAnchor"><span aria-hidden="true">✦</span> @brand.AssistantName</a>
+                    }
+                </div>
+            </section>
+
+            <div class="workspace-grid @(IsFloating ? "with-floating-assistant" : null)">
+                <div class="dashboard">
+                    @if (!IsOrders)
+                    {
+                        <dl class="metrics">
+                            <div class="metric">
+                                <dt>@brand.Copy("Paid sales", "فروش پرداخت‌شده")</dt>
+                                <dd>@brand.Money(PaidSales)</dd>
+                            </div>
+                            <div class="metric">
+                                <dt>@brand.Copy("All orders", "همهٔ سفارش‌ها")</dt>
+                                <dd>@brand.Number(orders.Length)</dd>
+                            </div>
+                            <div class="metric">
+                                <dt>@brand.Copy("Pending payment", "در انتظار پرداخت")</dt>
+                                <dd>@brand.Number(orders.Count(order => order.Status == OrderStatus.Pending))</dd>
+                            </div>
+                        </dl>
+                    }
+
+                    <section class="orders-panel" aria-labelledby="orders-title">
+                        <div class="panel-heading">
+                            <h2 id="orders-title">@(IsOrders ? brand.Copy("All orders", "همهٔ سفارش‌ها") : brand.Copy("Recent orders", "آخرین سفارش‌ها"))</h2>
+                            @if (!IsOrders)
+                            {
+                                <a href="@OrdersPath">@brand.Copy("View all", "مشاهدهٔ همه")</a>
+                            }
+                        </div>
+                        <OrdersTable Business="brand" Orders="@(IsOrders ? orders : orders.Take(5))" />
+                    </section>
+                </div>
+
+                @if (IsNative)
+                {
+                    <div id="assistant">
+                        <PortalMindPanel Endpoint="@AssistantEndpoint" PageKey="@PageKey" DefaultLanguage="@brand.Language"
+                                         Inline="true" @rendermode="InteractiveServer" />
+                    </div>
+                }
+                else
+                {
+                    <portal-mind id="assistant" endpoint="@AssistantEndpoint" page-key="@PageKey" inline="@(!IsFloating)"></portal-mind>
+                }
+            </div>
+        </main>
+
+        <footer class="workspace-footer">
+            <span><bdi>@brand.Name</bdi> <span class="footer-divider" aria-hidden="true">/</span> <bdi>PortalMind</bdi></span>
+            <span>@brand.Copy("Sample data", "داده‌های نمایشی")</span>
+        </footer>
+    </div>
+}
+
+@code {
+    [Parameter] public string? BusinessId { get; set; }
+
+    private Business? business;
+    private Order[] orders = [];
+    private string AssistantAnchor => new Uri(Navigation.Uri).PathAndQuery + "#assistant";
+    private string AssistantEndpoint => $"{business?.Path}/portalmind";
+    private string ModePath { get; set; } = "";
+    private bool IsNative => ModePath == "/native";
+    private bool IsFloating => ModePath == "/floating";
+    private bool IsOrders { get; set; }
+    private string OverviewPath => business?.Path + ModePath;
+    private string OrdersPath => OverviewPath + "/orders";
+    private string PageSuffix => IsOrders ? "/orders" : "";
+    private string PageKey => IsOrders ? "orders" : "overview";
+    private decimal PaidSales => orders.Where(order => order.Status == OrderStatus.Paid).Sum(order => order.Amount);
+
+    protected override void OnParametersSet()
+    {
+        business = BusinessId is null ? Businesses.Default : Businesses.Find(BusinessId);
+        if (business is null)
+        {
+            Navigation.NotFound();
+            return;
+        }
+
+        var segments = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0]
+            .Split('/', StringSplitOptions.RemoveEmptyEntries);
+        ModePath = segments.ElementAtOrDefault(2)?.ToLowerInvariant() switch
+        {
+            "native" => "/native",
+            "floating" => "/floating",
+            _ => ""
+        };
+        IsOrders = segments.LastOrDefault()?.Equals("orders", StringComparison.OrdinalIgnoreCase) == true
+            && segments.Length >= 3;
+        orders = business.Orders.OrderByDescending(order => order.Date).ToArray();
+    }
+}

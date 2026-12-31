@@ -1,0 +1,80 @@
+@namespace PortalMind.Blazor
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="pm-host @(Inline ? "pm-inline" : "pm-docked")" lang="@(IsPersian ? "fa" : "en")"
+     dir="@(IsPersian ? "rtl" : "ltr")" style="@Theme">
+    @if (!IsVisible)
+    {
+        <button type="button" class="pm-launch" @ref="launcher" disabled="@(!RendererInfo.IsInteractive)"
+                @onclick="Open" aria-expanded="false">
+            <span aria-hidden="true">✦</span> @Name
+        </button>
+    }
+    else
+    {
+        <section class="pm-panel" aria-labelledby="@titleId" @onkeydown="HandleKey">
+            <header class="pm-header">
+                <span class="pm-mark" aria-hidden="true">
+                    @if (LogoUrl is { } logo)
+                    {
+                        <img src="@logo" alt="" referrerpolicy="no-referrer" />
+                    }
+                    else
+                    {
+                        <span>✦</span>
+                    }
+                </span>
+                <h2 id="@titleId">@Name</h2>
+                @if (!Inline)
+                {
+                    <button type="button" class="pm-close" @ref="closer" @onclick="Close"
+                            aria-label="@Copy("Close assistant", "بستن دستیار")">×</button>
+                }
+            </header>
+
+            <div class="pm-log" role="log" aria-label="@Copy("Conversation", "گفت‌وگو")" aria-relevant="additions"
+                 tabindex="0" @ref="log">
+                @if (session is not null)
+                {
+                    <p class="pm-message pm-reply">@Copy("What can I help you with on this page?", "در این صفحه چطور می‌توانم کمکتان کنم؟")</p>
+                }
+                @foreach (var message in messages)
+                {
+                    var isUser = message.Role == "user";
+                    <p class="pm-message @(isUser ? "pm-user" : "pm-reply")" dir="auto">
+                        <span class="pm-sr-only">@(isUser ? Copy("You", "شما") : Name)</span>
+                        <span class="pm-message-text">@message.Content</span>
+                    </p>
+                }
+            </div>
+
+            @if (session?.Brand.SuggestedQuestions is { } suggestions)
+            {
+                <div class="pm-prompts" role="group" aria-label="@Copy("Suggested questions", "سؤال‌های پیشنهادی")">
+                    @foreach (var prompt in suggestions.Where(question => !string.IsNullOrWhiteSpace(question) && question.Length <= 600).Take(5))
+                    {
+                        <button type="button" class="pm-chip" disabled="@busy" @onclick="() => SendAsync(prompt)">@prompt</button>
+                    }
+                </div>
+            }
+
+            @if (CurrentNotice.Length > 0)
+            {
+                <p class="pm-status" role="status">@CurrentNotice</p>
+            }
+            @if (notice == Notice.Unavailable)
+            {
+                <button type="button" class="pm-chip pm-retry" @onclick="RefreshAsync">@Copy("Reconnect", "اتصال دوباره")</button>
+            }
+
+            <form class="pm-form" @onsubmit="SubmitAsync" @onsubmit:preventDefault>
+                <label class="pm-sr-only" for="@questionId">@Copy("Your question", "سؤال شما")</label>
+                <input id="@questionId" type="text" dir="auto" maxlength="600" autocomplete="off"
+                       placeholder="@Copy("Ask a question…", "سؤالتان را بپرسید…")"
+                       disabled="@(session is null)" @bind="draft" @bind:event="oninput" />
+                <button type="submit" class="pm-send" aria-label="@Copy("Send", "ارسال")"
+                        disabled="@(session is null || busy || string.IsNullOrWhiteSpace(draft))">↑</button>
+            </form>
+        </section>
+    }
+</div>

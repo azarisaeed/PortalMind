@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/PortalMind/PortalMind.csproj" />
+  <Project Path="src/PortalMind.Blazor/PortalMind.Blazor.csproj" />
+  <Project Path="samples/PortalMind.Demo/PortalMind.Demo.csproj" />
+</Solution>

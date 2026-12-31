@@ -1,0 +1,12 @@
+@page "/Error"
+@inject BusinessCatalog Businesses
+
+<PageTitle>@Business.Copy("Something went wrong", "خطایی رخ داد") · PortalMind</PageTitle>
+<main class="status-page">
+    <h1>@Business.Copy("Something went wrong", "خطایی رخ داد")</h1>
+    <a href="/" data-enhance-nav="false">@Business.Copy("Back to the workspace", "بازگشت به فضای کار")</a>
+</main>
+
+@code {
+    private Business Business => Businesses.Default;
+}

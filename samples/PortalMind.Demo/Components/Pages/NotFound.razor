@@ -1,0 +1,12 @@
+@page "/not-found"
+@inject BusinessCatalog Businesses
+
+<PageTitle>@Business.Copy("Page not found", "صفحه پیدا نشد") · PortalMind</PageTitle>
+<main class="status-page">
+    <h1>@Business.Copy("Page not found", "صفحه پیدا نشد")</h1>
+    <a href="/">@Business.Copy("Back to the workspace", "بازگشت به فضای کار")</a>
+</main>
+
+@code {
+    private Business Business => Businesses.Default;
+}

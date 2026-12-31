@@ -1,0 +1,253 @@
+* {
+    box-sizing: border-box;
+}
+
+:host {
+    font-family: Inter, system-ui, sans-serif;
+    color: #1b2033;
+}
+
+:host([inline]) {
+    display: block;
+    min-width: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.frame {
+    --accent: #5947ce;
+    --accent-ink: #fff;
+    --tint: color-mix(in srgb, var(--accent) 9%, white);
+    --border: color-mix(in srgb, var(--accent) 18%, white);
+    --link: color-mix(in srgb, var(--accent) 55%, #15162c);
+    position: fixed;
+    inset-inline-end: 1rem;
+    inset-block-end: 1rem;
+    z-index: 1000;
+    max-inline-size: calc(100% - 2rem);
+}
+
+.frame[lang="fa"] {
+    font-family: Tahoma, "Segoe UI", sans-serif;
+}
+
+:host([inline]) .frame {
+    position: static;
+    max-inline-size: none;
+}
+
+:host([inline]) .panel {
+    inline-size: auto;
+    max-block-size: none;
+}
+
+:host([inline]) .launcher, :host([inline]) .close {
+    display: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button:enabled {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.launcher, .send, .mark {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+}
+
+.launcher {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    padding: .75rem 1rem;
+    border-radius: 2rem;
+    box-shadow: 0 6px 26px #15162c33;
+    font-size: .9rem;
+    font-weight: 650;
+}
+
+.launcher-mark {
+    font-size: 1.15rem;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    inline-size: 23rem;
+    max-inline-size: 100%;
+    max-block-size: calc(100dvh - 2rem);
+    overflow: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow: 0 8px 25px #15162c1a;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(130deg, var(--tint), white);
+    padding: .85rem;
+}
+
+.header h2 {
+    font-size: 1rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    inline-size: 2.35rem;
+    block-size: 2.35rem;
+    border-radius: .75rem;
+    font-size: 1.15rem;
+    overflow: hidden;
+}
+
+.mark img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+}
+
+.close {
+    flex: none;
+    margin-inline-start: auto;
+    border: 0;
+    background: transparent;
+    color: var(--link);
+    font-size: 1.45rem;
+}
+
+.log {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-block-size: 10rem;
+    max-block-size: min(20rem, 45dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: .8rem;
+}
+
+.message {
+    margin: 0;
+    max-inline-size: 94%;
+    padding: .58rem .72rem;
+    border-radius: .8rem;
+    font-size: .85rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.message-text {
+    white-space: pre-wrap;
+}
+
+.message.reply {
+    align-self: flex-start;
+    background: var(--tint);
+}
+
+.message.user {
+    align-self: flex-end;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+.prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding: 0 .8rem;
+}
+
+.prompts button, .retry {
+    padding: .32rem .55rem;
+    border-radius: .5rem;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--link);
+    font-size: .75rem;
+}
+
+.prompts button:hover:enabled, .retry:hover {
+    background: var(--tint);
+}
+
+.status {
+    margin: .6rem .8rem 0;
+    color: #535b73;
+    font-size: .8rem;
+}
+
+.status:empty {
+    margin: 0;
+}
+
+.retry {
+    align-self: flex-start;
+    margin: .45rem .8rem 0;
+}
+
+.composer {
+    display: flex;
+    gap: .35rem;
+    margin: .65rem .8rem .8rem;
+    padding: .3rem;
+    border: 1px solid #e0e3ed;
+    border-radius: .7rem;
+}
+
+.composer input {
+    min-inline-size: 0;
+    inline-size: 100%;
+    padding-inline: .4rem;
+    border: 0;
+    border-radius: .35rem;
+    background: white;
+    color: #1b2033;
+    font-size: .84rem;
+}
+
+[dir="rtl"] .composer input:placeholder-shown {
+    text-align: right;
+}
+
+.send {
+    flex: none;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border-radius: .52rem;
+    font-size: 1.15rem;
+}
+
+button:disabled {
+    opacity: .55;
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>PortalMind.Demo.Development</UserSecretsId>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/PortalMind/PortalMind.csproj" />
+    <ProjectReference Include="../../src/PortalMind.Blazor/PortalMind.Blazor.csproj" />
+  </ItemGroup>
+</Project>
